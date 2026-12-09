@@ -1,6 +1,6 @@
 # Wordmark — Oxford 3000 placement test
 
-A local-first vocabulary check built with plain HTML, CSS, and JavaScript. The word list is bundled in `js/words.js`, so the app does not need a server or a package install. Open `index.html` in a modern browser to use it.
+A local-first vocabulary check built with plain HTML, CSS, and JavaScript. The word list is bundled in the root `words.js` file, so the app does not need a server or a package install. Open `index.html` in a modern browser to use it.
 
 ## Use it
 
