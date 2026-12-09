@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f2">
+  <meta name="description" content="A private, local vocabulary placement test using the American Oxford 3000 word list.">
+  <title>Wordmark — Vocabulary placement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/words.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/session.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home-screen" aria-label="Wordmark home"><span class="brand-mark" aria-hidden="true">✦</span><span>wordmark</span></a>
+    <span class="privacy"><span class="privacy-dot"></span>Private by design</span>
+  </header>
+  <main class="page-wrap">
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <section id="home-screen" class="screen home-screen" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>AMERICAN ENGLISH · VOCABULARY CHECK</p>
+        <h1 id="home-title">Let’s find out<br>what you <em>know.</em></h1>
+        <p class="intro">One word at a time. Tap what you know, keep the words to learn, and come back stronger next time.</p>
+        <div class="home-actions">
+          <button id="start-full" class="button button-primary">Start placement test <span aria-hidden="true">↗</span></button>
+          <button id="resume-test" class="button button-secondary hidden">Resume test</button>
+        </div>
+        <p class="fine-print">Your answers stay in this browser. No account needed.</p>
+      </div>
+      <aside class="overview-card" aria-label="Test overview">
+        <div class="overview-top"><span class="mini-icon" aria-hidden="true">✳</span><span>YOUR WORD LIST</span></div>
+        <div class="word-total" id="total-count">3,003</div>
+        <p class="overview-copy">words to check, one friendly tap at a time</p>
+        <div class="overview-divider"></div>
+        <div class="overview-stat"><span>Marked as known</span><strong id="known-total">0</strong></div>
+        <div class="overview-stat"><span>Still to learn</span><strong id="unknown-total">Not started</strong></div>
+        <p id="last-test" class="last-test"></p>
+      </aside>
+      <section class="tool-row" aria-label="Progress tools">
+        <div class="tool-copy"><span class="tool-icon" aria-hidden="true">↻</span><div><strong>Pick up where you left off</strong><small>Review only the words you missed last time.</small></div></div>
+        <button id="review-missed" class="text-button" disabled>Review missed words <span aria-hidden="true">→</span></button>
+      </section>
+      <section class="tool-row upload-row" aria-label="Import or export progress">
+        <div class="tool-copy"><span class="tool-icon file-icon" aria-hidden="true">↥</span><div><strong>Take your progress with you</strong><small>Upload a saved progress file or download one after your test.</small></div></div>
+        <label class="button button-secondary upload-button" for="progress-file">Upload progress file</label>
+        <input id="progress-file" class="visually-hidden" type="file" accept=".json,application/json">
+      </section>
+      <p class="source-note">From the Oxford 3000™: the 3,000 most important words to learn in American English.</p>
+    </section>
+
+    <section id="test-screen" class="screen test-screen hidden" aria-labelledby="word">
+      <div class="test-heading"><button id="undo-answer" class="back-button" disabled><span aria-hidden="true">←</span> Back</button><span id="mode-label" class="mode-label">PLACEMENT TEST</span><button id="exit-test" class="exit-button">Exit</button></div>
+      <div class="test-progress"><div class="progress-meta"><span id="step-count">WORD 1 OF 3,003</span><span id="percent-count">0%</span></div><div class="progress-track"><span id="progress-fill"></span></div></div>
+      <article class="word-card">
+        <span class="card-spark" aria-hidden="true">✳</span>
+        <p class="card-kicker">DO YOU KNOW THIS WORD?</p>
+        <h1 id="word" tabindex="-1">abandon</h1>
+        <p class="card-guidance">Go with your first instinct.</p>
+        <div class="answer-row"><button id="know-button" class="answer-button know-button"><span class="answer-icon" aria-hidden="true">✓</span>I know</button><button id="dont-know-button" class="answer-button dont-know-button"><span class="answer-icon" aria-hidden="true">×</span>Don't know</button></div>
+      </article>
+      <p class="save-hint"><span class="save-check" aria-hidden="true">✓</span> Progress saves automatically on this device</p>
+    </section>
+
+    <section id="result-screen" class="screen result-screen hidden" aria-labelledby="result-title">
+      <button id="edit-last-answer" class="back-button result-back hidden"><span aria-hidden="true">←</span> Change last answer</button>
+      <p class="eyebrow"><span class="eyebrow-line"></span>YOUR CHECK-IN</p>
+      <h1 id="result-title">Look at you go!</h1>
+      <p id="result-summary" class="intro result-intro"></p>
+      <div class="result-stats"><article class="result-stat known-stat"><span>WORDS YOU KNOW</span><strong id="result-known">0</strong></article><article class="result-stat learning-stat"><span>WORDS TO LEARN</span><strong id="result-unknown">0</strong></article></div>
+      <div class="result-actions"><button id="download-progress" class="button button-primary">Download progress file <span aria-hidden="true">↓</span></button><button id="download-list" class="button button-secondary">Download missed list</button><button id="review-results" class="button button-secondary">Review missed words</button></div>
+      <div class="missed-section"><div class="missed-heading"><div><p class="eyebrow">YOUR NEXT WORDS</p><h2>Still to learn</h2></div><span id="missed-count" class="count-pill">0 words</span></div><ol id="missed-list" class="missed-list"></ol><p id="all-known" class="all-known hidden">You marked every word as known. Nice work.</p></div>
+      <button id="new-full-test" class="text-button new-test-button">Take the full test again <span aria-hidden="true">→</span></button>
+    </section>
+    <footer class="site-footer"><span>WORDMARK · A SMALL STEP, EVERY DAY</span><span>Progress is saved locally on your device.</span></footer>
+  </main>
+  <noscript>This placement test needs JavaScript enabled in your browser.</noscript>
+</body>
+</html>
